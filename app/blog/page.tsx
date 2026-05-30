@@ -9,7 +9,7 @@ async function getData() {
 
   if (!response.ok) throw new Error('Error!');
 
-  return await response.json();
+  return (await response.json()) as [{ id: string; title: string }];
 }
 
 export default async function Blog() {
@@ -19,7 +19,7 @@ export default async function Blog() {
     <>
       <h1>Blog</h1>
       <ul className="flex flex-col list-disc w-[50%]">
-        {posts.map((post: unknown) => {
+        {posts.map((post: { id: string; title: string }) => {
           return (
             <li key={post.id}>
               <Link href={`/blog/${post.id}`}>{post.title}</Link>
